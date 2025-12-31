@@ -1,0 +1,40 @@
+feed_url: "https://www.nature.com/subjects/astronomy-and-astrophysics.rss"
+
+# refresh interval
+refresh_hours: 12
+
+# extraction heuristics
+min_fulltext_chars: 3000
+min_abstract_chars: 160
+
+# OpenAI Realtime voice settings (WebRTC)
+realtime:
+  model: "gpt-realtime"
+  voice: "marin"          # change to any available voice
+  system_prompt: |
+    You are a friendly science explainer.
+    The user is reading an astronomy/astrophysics paper.
+    Use the provided paper context. Be casual and clear.
+    When jargon appears, define it simply and give intuition.
+    Ask clarifying questions. Offer examples.
+    If methods/tools are mentioned, explain what they are and why they matter.
+
+# Summary generation (only when user clicks "Generate summary")
+summary:
+  model: "gpt-4.1-mini"
+  max_input_chars: 120000
+  prompt: |
+    Summarize the paper so a smart beginner can probe deeper.
+
+    Output sections:
+    1) What problem is the paper trying to solve?
+    2) The core idea in plain language
+    3) Methods & tools (detailed enough to ask followups)
+    4) Key terms glossary (define casually, with intuition)
+    5) What results mean / what to be skeptical about
+    6) 5 follow-up questions the user might ask next
+
+# Storage path inside containers (shared volume)
+storage:
+  root_dir: "/shared"
+

@@ -1,0 +1,34 @@
+services:
+  backend:
+    build: ./backend
+    env_file: .env
+    volumes:
+      - shared_data:/shared
+      - ./config:/config:ro
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2
+    env_file: .env
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+      - shared_data:/shared:ro
+    restart: unless-stopped
+    depends_on:
+      - backend
+      - frontend
+
+volumes:
+  shared_data:
+  caddy_data:
+  caddy_config:
+

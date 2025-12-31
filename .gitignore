@@ -1,0 +1,85 @@
+# --------------------
+# Secrets / config
+# --------------------
+.env
+.env.*
+!.env.example
+
+# Caddy certs & state (auto-generated)
+caddy_data/
+caddy_config/
+
+# --------------------
+# Python
+# --------------------
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Virtualenvs (if used outside Docker)
+.venv/
+venv/
+env/
+
+# Python tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+coverage/
+.coverage
+htmlcov/
+
+# --------------------
+# Node / frontend
+# --------------------
+node_modules/
+dist/
+.vite/
+
+# Vite / build caches
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# --------------------
+# Docker
+# --------------------
+# Local Docker overrides
+docker-compose.override.yml
+
+# Docker artifacts (if any)
+*.pid
+
+# --------------------
+# App runtime data
+# --------------------
+# Shared volume data written by backend
+shared/
+shared_data/
+
+# RSS cache + paper contents (generated at runtime)
+feed_cache.json
+papers/
+
+# --------------------
+# OS / editor noise
+# --------------------
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --------------------
+# Misc
+# --------------------
+# Temporary files
+*.tmp
+*.temp
+
